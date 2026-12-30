@@ -1,0 +1,7 @@
+# Brings up the whole staging stack. Secrets come from the environment (GitHub Actions secrets in the workflows).
+#   ansible-playbook staging.yml -e release_tag=<image tag>
+- name: Provision the staging stack
+  hosts: staging
+  roles:
+    - preflight
+    - stack

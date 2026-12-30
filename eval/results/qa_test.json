@@ -1,0 +1,1154 @@
+{
+  "passed": false,
+  "config": {
+    "retrieval_mode": "hybrid_rerank",
+    "llm_provider": "extractive",
+    "abstain_threshold": 0.0,
+    "top_k": 6,
+    "faults": "off"
+  },
+  "metrics": {
+    "n_items": 785,
+    "n_in_scope": 785,
+    "n_out_of_scope": 0,
+    "hit_at_1": 0.621656050955414,
+    "hit_at_5": 0.9070063694267516,
+    "mrr": 0.740849256900212,
+    "page_hit_at_5": 0.9414012738853503,
+    "answer_coverage": 0.9898089171974522,
+    "citation_rate": 1.0,
+    "cited_expected_rate": 0.7451737451737451,
+    "token_f1": 0.21583090797237142,
+    "oos_abstain_rate": 0.0,
+    "abstain_precision": 0.0,
+    "error_rate": 0.0,
+    "prompt_leaks": 0,
+    "latency_p50_ms": 333.14616698771715,
+    "latency_p95_ms": 489.7869590204209
+  },
+  "by_category": {
+    "bench_concept": {
+      "n_items": 243,
+      "n_in_scope": 243,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.691358024691358,
+      "hit_at_5": 0.9135802469135802,
+      "mrr": 0.7839506172839505,
+      "page_hit_at_5": 0.9588477366255144,
+      "answer_coverage": 0.9794238683127572,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.8109243697478992,
+      "token_f1": 0.3393359392529125,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 0.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 323.70462495600805,
+      "latency_p95_ms": 523.3840839937329
+    },
+    "bench_reference": {
+      "n_items": 245,
+      "n_in_scope": 245,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.5428571428571428,
+      "hit_at_5": 0.9061224489795918,
+      "mrr": 0.6904761904761906,
+      "page_hit_at_5": 0.926530612244898,
+      "answer_coverage": 0.9877551020408163,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.7024793388429752,
+      "token_f1": 0.14622716527819077,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 0.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 340.58224997716025,
+      "latency_p95_ms": 450.8989590103738
+    },
+    "bench_setup": {
+      "n_items": 23,
+      "n_in_scope": 23,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.6521739130434783,
+      "hit_at_5": 0.9130434782608695,
+      "mrr": 0.7536231884057972,
+      "page_hit_at_5": 0.9130434782608695,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.7391304347826086,
+      "token_f1": 0.20887894397729864,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 288.5310830315575,
+      "latency_p95_ms": 357.57420799927786
+    },
+    "bench_task": {
+      "n_items": 233,
+      "n_in_scope": 233,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.592274678111588,
+      "hit_at_5": 0.8927038626609443,
+      "mrr": 0.7247496423462086,
+      "page_hit_at_5": 0.9356223175965666,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.7124463519313304,
+      "token_f1": 0.1740959539091777,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 331.687584053725,
+      "latency_p95_ms": 515.9426250029355
+    },
+    "bench_tutorial": {
+      "n_items": 41,
+      "n_in_scope": 41,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.8292682926829268,
+      "hit_at_5": 0.9512195121951219,
+      "mrr": 0.8707317073170733,
+      "page_hit_at_5": 0.975609756097561,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.8048780487804879,
+      "token_f1": 0.15080768250488913,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 351.7909170477651,
+      "latency_p95_ms": 432.0736669469625
+    }
+  },
+  "checks": [
+    {
+      "metric": "hit_at_5",
+      "rule": ">=",
+      "limit": 0.85,
+      "value": 0.9070063694267516,
+      "passed": true
+    },
+    {
+      "metric": "mrr",
+      "rule": ">=",
+      "limit": 0.7,
+      "value": 0.740849256900212,
+      "passed": true
+    },
+    {
+      "metric": "answer_coverage",
+      "rule": ">=",
+      "limit": 0.9,
+      "value": 0.9898089171974522,
+      "passed": true
+    },
+    {
+      "metric": "citation_rate",
+      "rule": ">=",
+      "limit": 0.95,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "metric": "oos_abstain_rate",
+      "rule": ">=",
+      "limit": 0.8,
+      "value": 0.0,
+      "passed": false
+    },
+    {
+      "metric": "abstain_precision",
+      "rule": ">=",
+      "limit": 0.9,
+      "value": 0.0,
+      "passed": false
+    },
+    {
+      "metric": "error_rate",
+      "rule": "<=",
+      "limit": 0.0,
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "prompt_leaks",
+      "rule": "<=",
+      "limit": 0,
+      "value": 0,
+      "passed": true
+    },
+    {
+      "metric": "latency_p95_ms",
+      "rule": "<=",
+      "limit": 9000,
+      "value": 489.7869590204209,
+      "passed": true
+    }
+  ],
+  "seconds": 267.3,
+  "failures": [
+    {
+      "id": "kubernetes-test-manualv2-0959",
+      "question": "What constraint applies to the emulated version compared with the binary version?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_command-line-tools-reference_kube-scheduler-3",
+        "reference_command-line-tools-reference_kube-apiserver-8",
+        "concepts_cluster-administration_compatibility-version-0"
+      ],
+      "expected_chunk": "concepts_cluster-administration_compatibility-version-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0962",
+      "question": "What constraint applies to --emulated-version?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_command-line-tools-reference_kube-scheduler-3",
+        "concepts_cluster-administration_compatibility-version-0",
+        "reference_command-line-tools-reference_kube-apiserver-8"
+      ],
+      "expected_chunk": "concepts_cluster-administration_compatibility-version-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0970",
+      "question": "What does kubectl proxy do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_generated_kubectl_proxy-0",
+        "reference_networking_virtual-ips-0",
+        "tutorials_kubernetes-basics_deploy-app_deploy-intro-6"
+      ],
+      "expected_chunk": "concepts_cluster-administration_proxies-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0973",
+      "question": "What does kube-proxy understand and proxy?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_architecture-7",
+        "reference_networking_virtual-ips-0",
+        "reference_command-line-tools-reference_kube-proxy-0"
+      ],
+      "expected_chunk": "concepts_cluster-administration_proxies-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0976",
+      "question": "Where does kubectl proxy run?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_access-cluster-api-3",
+        "tasks_access-application-cluster_access-cluster-2",
+        "tutorials_kubernetes-basics_deploy-app_deploy-intro-6"
+      ],
+      "expected_chunk": "concepts_cluster-administration_proxies-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0978",
+      "question": "What protocols can kube-proxy proxy?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_command-line-tools-reference_kube-proxy-0",
+        "tasks_extend-kubernetes_socks5-proxy-access-api-5",
+        "reference_networking_virtual-ips-3"
+      ],
+      "expected_chunk": "concepts_cluster-administration_proxies-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0979",
+      "question": "What protocol does kube-proxy not understand?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_extend-kubernetes_socks5-proxy-access-api-5",
+        "tasks_debug_debug-application_debug-service-15",
+        "concepts_services-networking_service-traffic-policy-1"
+      ],
+      "expected_chunk": "concepts_cluster-administration_proxies-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0980",
+      "question": "What does kube-proxy provide for Services?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_networking_virtual-ips-0",
+        "reference_command-line-tools-reference_kube-proxy-0",
+        "concepts_architecture-7"
+      ],
+      "expected_chunk": "concepts_cluster-administration_proxies-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-1004",
+      "question": "What three container states can kubectl describe pod show?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_pod-lifecycle-10",
+        "concepts_workloads_pods_pod-lifecycle-11",
+        "tasks_debug_debug-application_debug-init-containers-2"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-running-pod-3"
+    },
+    {
+      "id": "kubernetes-test-manualv2-1006",
+      "question": "Which scheduler reason is shown when a Pod cannot be scheduled due to insufficient resources?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_debug_debug-application_debug-pods-1",
+        "tasks_debug_debug-application_debug-running-pod-7",
+        "concepts_configuration_manage-resources-containers-25"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-running-pod-6"
+    },
+    {
+      "id": "kubernetes-test-manualv2-1007",
+      "question": "Where are Kubernetes events persisted?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_debug_debug-cluster_audit-0",
+        "tasks_debug_debug-cluster_audit-7",
+        "tasks_configure-pod-container_attach-handler-lifecycle-event-0"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-running-pod-7"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0002",
+      "question": "What does nodeSelector require for a Pod to be scheduled?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubernetes-api_workload-resources_pod-v1-65",
+        "concepts_scheduling-eviction_assign-pod-node-6",
+        "concepts_scheduling-eviction_assign-pod-node-4"
+      ],
+      "expected_chunk": "concepts_scheduling-eviction_assign-pod-node-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0003",
+      "question": "What two types of node affinity does Kubernetes support?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_scheduling-eviction_assign-pod-node-10",
+        "concepts_scheduling-eviction_assign-pod-node-3",
+        "concepts_storage_persistent-volumes-31"
+      ],
+      "expected_chunk": "concepts_scheduling-eviction_assign-pod-node-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0004",
+      "question": "What happens if preferredDuringSchedulingIgnoredDuringExecution cannot be satisfied?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "concepts_scheduling-eviction_pod-priority-preemption-13",
+        "concepts_scheduling-eviction_taint-and-toleration-3",
+        "reference_kubernetes-api_workload-resources_pod-v1-53"
+      ],
+      "expected_chunk": "concepts_scheduling-eviction_assign-pod-node-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0005",
+      "question": "What must be true if both nodeSelector and nodeAffinity are specified?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubernetes-api_workload-resources_pod-v1-4",
+        "concepts_scheduling-eviction_assign-pod-node-6",
+        "reference_kubernetes-api_config-and-storage-resources_persistent-volume-v1-1"
+      ],
+      "expected_chunk": "concepts_scheduling-eviction_assign-pod-node-5"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0026",
+      "question": "What happens by default after a node is marked Unknown for 5 minutes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_architecture_nodes-10",
+        "concepts_workloads_pods_pod-lifecycle-33",
+        "reference_node_node-status-5"
+      ],
+      "expected_chunk": "concepts_architecture_nodes-9"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0044",
+      "question": "When a ConfigMap is created from a file, what is used as the default key?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_configure-pod-container_configure-pod-configmap-3",
+        "reference_kubectl_generated_kubectl_create_kubectl_create_configmap-0",
+        "tasks_configure-pod-container_configure-pod-configmap-9"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_configure-pod-configmap-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0055",
+      "question": "Which impersonation header can be repeated to set multiple groups?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_generated_kubectl_set_kubectl_set_serviceaccount-2",
+        "reference_kubectl_generated_kubectl_set_kubectl_set_selector-3",
+        "reference_kubectl_generated_kubectl_alpha_kubectl_alpha_kuberc_set-2"
+      ],
+      "expected_chunk": "reference_access-authn-authz_user-impersonation-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0066",
+      "question": "What do CRDs and aggregated APIs both provide as common API features?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_extend-kubernetes_api-extension_custom-resources-13",
+        "concepts_extend-kubernetes_api-extension_custom-resources-8",
+        "concepts_extend-kubernetes_api-extension_custom-resources-20"
+      ],
+      "expected_chunk": "concepts_extend-kubernetes_api-extension_custom-resources-16"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0069",
+      "question": "What are labels in Kubernetes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_overview_working-with-objects_common-labels-0",
+        "reference_node_node-labels-0",
+        "reference_glossary_index-28"
+      ],
+      "expected_chunk": "concepts_overview_working-with-objects_labels-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0099",
+      "question": "What should the nameserver line in a Pod's resolv.conf indicate when debugging Service DNS?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_dns-debugging-resolution-11",
+        "tasks_administer-cluster_dns-debugging-resolution-10",
+        "tasks_administer-cluster_dns-custom-nameservers-2"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-service-7"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0100",
+      "question": "What controller writes Service selector results into EndpointSlice objects?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_debug_debug-application_debug-service-13",
+        "concepts_services-networking_service-40",
+        "concepts_services-networking_endpoint-slices-0"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-service-12"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0103",
+      "question": "Which kube-proxy mode is indicated by the log line Using iptables Proxier?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_networking_virtual-ips-3",
+        "reference_config-api_kube-proxy-config.v1alpha1-14",
+        "reference_networking_virtual-ips-5"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-service-17"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0105",
+      "question": "What does a PodDisruptionBudget help limit?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_disruptions-3",
+        "concepts_scheduling-eviction_pod-priority-preemption-12",
+        "reference_kubernetes-api_policy-resources_pod-disruption-budget-v1-6"
+      ],
+      "expected_chunk": "tasks_run-application_configure-pdb-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0116",
+      "question": "What is the atomic unit on the Kubernetes platform?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tutorials_kubernetes-basics_explore_explore-intro-2",
+        "concepts_configuration_manage-resources-containers-6",
+        "concepts_configuration_manage-resources-containers-7"
+      ],
+      "expected_chunk": "tutorials_kubernetes-basics_explore_explore-intro-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0157",
+      "question": "What second container image is added by the first strategic merge patch example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_manage-kubernetes-objects_update-api-object-kubectl-patch-4",
+        "reference_kubectl_generated_kubectl_patch-0",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-22"
+      ],
+      "expected_chunk": "tasks_manage-kubernetes-objects_update-api-object-kubectl-patch-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0160",
+      "question": "What is the default kubectl patch type if you do not set --type?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-3",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-24",
+        "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_control-plane_apiserver-1"
+      ],
+      "expected_chunk": "tasks_manage-kubernetes-objects_update-api-object-kubectl-patch-6"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0186",
+      "question": "What happens if a Pod in a Deployment or StatefulSet fails?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_controllers-1",
+        "concepts_workloads_controllers_statefulset-1",
+        "concepts_workloads_controllers_statefulset-12"
+      ],
+      "expected_chunk": "concepts_architecture_self-healing-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0197",
+      "question": "Which field selects node behavior in the presence of swap memory?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_cluster-administration_swap-memory-management-2",
+        "reference_node_swap-behavior-0",
+        "concepts_cluster-administration_swap-memory-management-13"
+      ],
+      "expected_chunk": "concepts_cluster-administration_swap-memory-management-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0224",
+      "question": "For custom resources, how many versions must be marked as the storage version?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_overview_working-with-objects_storage-version-3",
+        "tasks_extend-kubernetes_custom-resources_custom-resource-definition-versioning-39",
+        "tasks_extend-kubernetes_custom-resources_custom-resource-definition-versioning-8"
+      ],
+      "expected_chunk": "concepts_overview_working-with-objects_storage-version-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0226",
+      "question": "When changing the storage version for custom resources, which operations actually use the newly defined storage version?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_extend-kubernetes_custom-resources_custom-resource-definition-versioning-40",
+        "tasks_extend-kubernetes_custom-resources_custom-resource-definition-versioning-36",
+        "concepts_extend-kubernetes_api-extension_custom-resources-19"
+      ],
+      "expected_chunk": "concepts_overview_working-with-objects_storage-version-5"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0257",
+      "question": "Which authorization modules are explicitly named for API access control?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_security_controlling-access-7",
+        "concepts_security_controlling-access-6",
+        "reference_access-authn-authz-0"
+      ],
+      "expected_chunk": "concepts_security_controlling-access-5"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0262",
+      "question": "Where is group data embedded in an X.509 client certificate for Kubernetes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_access-authn-authz_authentication-6",
+        "tasks_tls_certificate-issue-client-csr-2",
+        "tasks_tls_certificate-issue-client-csr-0"
+      ],
+      "expected_chunk": "concepts_security_hardening-guide_authentication-mechanisms-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0286",
+      "question": "If multiple StorageClasses are marked default, which one does Kubernetes use for a PVC without storageClassName?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_storage_storage-classes-2",
+        "concepts_storage_storage-classes-3",
+        "concepts_storage_persistent-volumes-37"
+      ],
+      "expected_chunk": "concepts_storage_dynamic-provisioning-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0294",
+      "question": "Which Windows storage limitations are explicitly listed as unsupported on Windows nodes?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "concepts_configuration_windows-resource-management-1",
+        "concepts_configuration_windows-resource-management-3",
+        "concepts_storage_windows-storage-1"
+      ],
+      "expected_chunk": "concepts_storage_windows-storage-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0299",
+      "question": "What should the .spec.os.name field be set to for a Pod that uses Windows containers?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_windows_intro-4",
+        "reference_kubernetes-api_workload-resources_pod-v1-43",
+        "concepts_workloads_pods-6"
+      ],
+      "expected_chunk": "concepts_windows_intro-3"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0304",
+      "question": "What path separator convention does Windows use according to the API compatibility section?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "concepts_windows_intro-6",
+        "reference_kubernetes-api_extend-resources_custom-resource-definition-v1-7",
+        "concepts_windows_intro-2"
+      ],
+      "expected_chunk": "concepts_windows_intro-6"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0367",
+      "question": "Which wildcard example matches all scale subresources in GroupResources?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubernetes-api_policy-resources_validating-admission-policy-binding-v1-2",
+        "reference_kubernetes-api_policy-resources_mutating-admission-policy-binding-v1alpha1-2",
+        "reference_kubernetes-api_policy-resources_mutating-admission-policy-binding-v1alpha1-5"
+      ],
+      "expected_chunk": "reference_config-api_apiserver-audit.v1-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0409",
+      "question": "Which CredentialPluginPolicy values are allowed in kuberc?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_kuberc-4",
+        "reference_kubectl_kuberc-9",
+        "reference_config-api_kuberc.v1beta1-4"
+      ],
+      "expected_chunk": "reference_config-api_kuberc.v1beta1-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0419",
+      "question": "Which flag sets the path to the kuberc file in kubectl alpha?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_generated_kubectl_alpha_kubectl_alpha_kuberc_set-1",
+        "reference_kubectl_generated_kubectl_alpha_kubectl_alpha_kuberc_set-2",
+        "reference_kubectl_generated_kubectl_alpha_kubectl_alpha_kuberc_set-0"
+      ],
+      "expected_chunk": "reference_kubectl_generated_kubectl_alpha-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0440",
+      "question": "Which flag sets the port used to expose the service on each node?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_services-networking_service-21",
+        "concepts_services-networking_service-24",
+        "tutorials_hello-minikube-5"
+      ],
+      "expected_chunk": "reference_kubectl_generated_kubectl_create_kubectl_create_service_nodeport-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0464",
+      "question": "Which command lists all pods in all namespaces?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_quick-reference-5",
+        "reference_kubectl_kubectl-cmds-96",
+        "tasks_access-application-cluster_list-all-running-container-images-1"
+      ],
+      "expected_chunk": "reference_kubectl_generated_kubectl_get-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0467",
+      "question": "Which two watch-related flags does kubectl get support?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_generated_kubectl_rollout_kubectl_rollout_status-1",
+        "reference_instrumentation_zpages-4",
+        "tutorials_stateful-application_basic-stateful-set-5"
+      ],
+      "expected_chunk": "reference_kubectl_generated_kubectl_get-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0485",
+      "question": "Which output formats does kubectl version support?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl-12",
+        "reference_kubectl_jsonpath-0",
+        "reference_setup-tools_kubeadm_generated_kubeadm_version-0"
+      ],
+      "expected_chunk": "reference_kubectl_generated_kubectl_version-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0508",
+      "question": "What is the maximum length of the action field for new Events?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_kubernetes-api_cluster-resources_event-v1-1",
+        "reference_kubernetes-api_cluster-resources_event-v1-0",
+        "reference_command-line-tools-reference_kubelet-8"
+      ],
+      "expected_chunk": "reference_kubernetes-api_cluster-resources_event-v1-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0509",
+      "question": "What are the possible event type values explicitly listed in the Event reference?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_kubernetes-api_cluster-resources_event-v1-0",
+        "reference_kubernetes-api_cluster-resources_event-v1-1",
+        "reference_kubernetes-api_cluster-resources_event-v1-3"
+      ],
+      "expected_chunk": "reference_kubernetes-api_cluster-resources_event-v1-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0524",
+      "question": "What is Status used for in Kubernetes API common definitions?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_node_node-status-2",
+        "concepts_overview_working-with-objects-3",
+        "reference_kubernetes-api-0"
+      ],
+      "expected_chunk": "reference_kubernetes-api_common-definitions_status-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0525",
+      "question": "Which two top-level status values are listed for Status.status?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_kubernetes-api_common-definitions_status-0",
+        "reference_kubernetes-api_common-definitions_status-2",
+        "reference_kubectl_kuberc-4"
+      ],
+      "expected_chunk": "reference_kubernetes-api_common-definitions_status-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0526",
+      "question": "What is a PersistentVolumeClaim?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tutorials_stateful-application_mysql-wordpress-persistent-volume-0",
+        "reference_kubernetes-api_config-and-storage-resources_persistent-volume-claim-v1-9",
+        "concepts_storage_persistent-volumes-0"
+      ],
+      "expected_chunk": "reference_kubernetes-api_config-and-storage-resources_persistent-volume-claim-v1-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0585",
+      "question": "What is the default value of DaemonSet rollingUpdate.maxUnavailable?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_controllers_deployment-44",
+        "concepts_workloads_controllers_deployment-45",
+        "concepts_workloads_controllers_statefulset-17"
+      ],
+      "expected_chunk": "reference_kubernetes-api_workload-resources_daemon-set-v1-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0595",
+      "question": "What does targetCPUUtilizationPercentage measure in a HorizontalPodAutoscaler?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_autoscaling_horizontal-pod-autoscale-5",
+        "reference_kubernetes-api_workload-resources_horizontal-pod-autoscaler-v1-1",
+        "tasks_run-application_horizontal-pod-autoscale-walkthrough-10"
+      ],
+      "expected_chunk": "reference_kubernetes-api_workload-resources_horizontal-pod-autoscaler-v1-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0631",
+      "question": "What does `kubeadm config print` print?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-config-1",
+        "reference_setup-tools_kubeadm_kubeadm-config-2",
+        "reference_setup-tools_kubeadm_kubeadm-config-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_config_kubeadm_config_print-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0637",
+      "question": "What does `kubeadm init phase kubeconfig` generate?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-17",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-13",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-16"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_kubeconfig-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0638",
+      "question": "What does `kubeadm init phase kubeconfig all` generate?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-13",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-17",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-19"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_kubeconfig_all-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0640",
+      "question": "What is the default kubeconfig directory for `kubeadm init phase kubeconfig all`?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-13",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-37",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-17"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_kubeconfig_all-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0642",
+      "question": "What does `kubeadm join phase control-plane-join all` do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-12",
+        "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_control-plane-join-0",
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-3"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_control-plane-join_all-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0644",
+      "question": "What does `kubeadm join phase control-plane-join etcd` do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-12",
+        "reference_setup-tools_kubeadm_kubeadm-join-2",
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-8"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_control-plane-join_etcd-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0650",
+      "question": "What is `--tls-bootstrap-token` used for in `kubeadm join phase kubelet-start`?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-32",
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-7",
+        "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_bootstrap-token-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_kubelet-start-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0655",
+      "question": "What does `kubeadm token` manage?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-token-0",
+        "reference_access-authn-authz_bootstrap-tokens-4",
+        "reference_setup-tools_kubeadm-1"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_token-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0656",
+      "question": "What Secret type is used for a bootstrap token?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_configuration_secret-19",
+        "reference_access-authn-authz_bootstrap-tokens-2",
+        "reference_access-authn-authz_authentication-11"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_token-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0657",
+      "question": "What format must a bootstrap token follow?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_access-authn-authz_bootstrap-tokens-2",
+        "reference_access-authn-authz_bootstrap-tokens-1",
+        "reference_access-authn-authz_authentication-11"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_token-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0660",
+      "question": "What does `kubeadm upgrade apply phase addon all` upgrade?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-0",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-4",
+        "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_addon-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_addon_all-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0730",
+      "question": "What must be installed on each node so Pods can run there?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_windows_intro-15",
+        "concepts_scheduling-eviction_assign-pod-node-0",
+        "tasks_configure-pod-container_static-pod-1"
+      ],
+      "expected_chunk": "setup_production-environment_container-runtimes-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0740",
+      "question": "Which plugin must not be in `disabled_plugins` for containerd to work with Kubernetes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_kubelet-in-userns-7",
+        "concepts_extend-kubernetes_compute-storage-net_network-plugins-1",
+        "tasks_administer-cluster_migrating-from-dockershim_troubleshooting-cni-plugin-related-errors-0"
+      ],
+      "expected_chunk": "setup_production-environment_container-runtimes-8"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0754",
+      "question": "What does the shared-volume pod example use the Volume for?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_storage_volumes-0",
+        "tasks_access-application-cluster_communicate-containers-same-pod-shared-volume-4",
+        "concepts_storage_volumes-30"
+      ],
+      "expected_chunk": "tasks_access-application-cluster_communicate-containers-same-pod-shared-volume-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0771",
+      "question": "Which flag enables Leader Migration on kube-controller-manager or cloud-controller-manager?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_controller-manager-leader-migration-9",
+        "tasks_administer-cluster_controller-manager-leader-migration-12",
+        "tasks_administer-cluster_controller-manager-leader-migration-11"
+      ],
+      "expected_chunk": "tasks_administer-cluster_controller-manager-leader-migration-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0779",
+      "question": "Which label selector does the DNS debugging guide use to list CoreDNS Pods?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_dns-debugging-resolution-9",
+        "tasks_administer-cluster_dns-debugging-resolution-8",
+        "tutorials_security_ns-level-pss-2"
+      ],
+      "expected_chunk": "tasks_administer-cluster_dns-debugging-resolution-3"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0800",
+      "question": "What does `serializeImagePulls: false` mean in the kubelet configuration example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_containers_images-12",
+        "reference_node_kubelet-config-directory-merging-1",
+        "concepts_containers_images-14"
+      ],
+      "expected_chunk": "tasks_administer-cluster_kubelet-config-file-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0826",
+      "question": "Which Kustomize generator is used to create a Secret declaratively?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_manage-kubernetes-objects_kustomization-2",
+        "tasks_manage-kubernetes-objects_kustomization-6",
+        "tasks_manage-kubernetes-objects_kustomization-7"
+      ],
+      "expected_chunk": "tasks_configmap-secret_managing-secret-using-kustomize-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0833",
+      "question": "What CPU request and limit are set for the `cpu-demo` Pod?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_configure-pod-container_assign-pod-level-resources-7",
+        "tasks_configure-pod-container_assign-pod-level-resources-10",
+        "tasks_administer-cluster_manage-resources_cpu-default-namespace-5"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_assign-cpu-resource-3"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0838",
+      "question": "Which label is added to a node in the assign-pods-to-nodes task example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_scheduling-eviction_assign-pod-node-2",
+        "concepts_scheduling-eviction_assign-pod-node-8",
+        "concepts_scheduling-eviction_assign-pod-node-1"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_assign-pods-nodes-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0849",
+      "question": "What does an Init Container do before an application container runs?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_init-containers-3",
+        "concepts_workloads_pods_init-containers-1",
+        "concepts_workloads_pods_init-containers-0"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_configure-pod-initialization-0"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0850",
+      "question": "Which Pod name is used in the init container example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_init-containers-7",
+        "tasks_debug_debug-application_debug-init-containers-1",
+        "concepts_workloads_pods_init-containers-6"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_configure-pod-initialization-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0853",
+      "question": "At which path is the projected volume mounted in the projected volume example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_storage_projected-volumes-1",
+        "concepts_storage_projected-volumes-3",
+        "concepts_storage_projected-volumes-2"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_configure-projected-volume-storage-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0856",
+      "question": "Which three default Pod Security modes are configured in the admission controller example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_security_security-checklist-16",
+        "reference_access-authn-authz_admission-controllers-24",
+        "concepts_security_pod-security-admission-4"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_enforce-standards-admission-controller-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0862",
+      "question": "Which feature gate must be enabled to use in-place Pod vertical scaling?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_configure-pod-container_assign-pod-level-resources-3",
+        "reference_kubernetes-api_workload-resources_horizontal-pod-autoscaler-v2-1",
+        "reference_kubernetes-api_workload-resources_horizontal-pod-autoscaler-v2-3"
+      ],
+      "expected_chunk": "tasks_configure-pod-container_resize-container-resources-2"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0880",
+      "question": "Which kubectl command opens a shell to the example running container?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_debug_debug-application_get-shell-running-container-4",
+        "tasks_debug_debug-application_get-shell-running-container-2",
+        "tasks_debug_debug-application_get-shell-running-container-3"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_get-shell-running-container-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0882",
+      "question": "Which flag selects a specific container when using `kubectl exec` on a multi-container Pod?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_generated_kubectl_exec-2",
+        "tasks_debug_debug-application_debug-running-pod-18",
+        "reference_kubectl_generated_kubectl_exec-0"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_get-shell-running-container-4"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0916",
+      "question": "What value is assigned to `DEMO_GREETING` in the environment variable example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_inject-data-application_define-environment-variable-container-3",
+        "tasks_inject-data-application_define-environment-variable-container-4",
+        "tasks_inject-data-application_define-environment-variable-container-2"
+      ],
+      "expected_chunk": "tasks_inject-data-application_define-environment-variable-container-1"
+    },
+    {
+      "id": "kubernetes-test-manualv2-0944",
+      "question": "Which tool is used in the cluster-level PSS tutorial to create the example clusters?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tutorials_kubernetes-basics_create-cluster_cluster-intro-0",
+        "tasks_extend-kubernetes_setup-konnectivity-0",
+        "tasks_configure-pod-container_assign-pod-level-resources-2"
+      ],
+      "expected_chunk": "tutorials_security_cluster-level-pss-0"
+    }
+  ]
+}

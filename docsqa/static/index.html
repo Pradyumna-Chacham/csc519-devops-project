@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocsQA</title>
+<style>
+  /* Light by default; dark follows the OS unless the toggle picked a theme. */
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --fg: #18202a; --muted: #5a6574; --line: #d8dee6;
+    --accent: #326ce5; --accent-ink: #ffffff; --accent-soft: #e8effc; --code-bg: #f0f3f8;
+    --good: #23703a; --warn: #8a5a00; --bad: #b42323; --hero: #eaf0fb;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11151b; --card: #19202a; --fg: #e6eaf0; --muted: #9ba6b4; --line: #2f3845;
+      --accent: #7aa5f8; --accent-ink: #0b1220; --accent-soft: #1d2a40; --code-bg: #0f141b;
+      --good: #8fd09c; --warn: #e5b764; --bad: #f08c8c; --hero: #16202e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151b; --card: #19202a; --fg: #e6eaf0; --muted: #9ba6b4; --line: #2f3845;
+    --accent: #7aa5f8; --accent-ink: #0b1220; --accent-soft: #1d2a40; --code-bg: #0f141b;
+    --good: #8fd09c; --warn: #e5b764; --bad: #f08c8c; --hero: #16202e;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 800px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--card); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: .01em; }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+  .theme { font: inherit; font-size: .85rem; color: var(--fg); background: transparent;
+           border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .theme:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .hero { background: var(--hero); border-bottom: 1px solid var(--line); }
+  .hero .wrap { padding-block: 34px 26px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; min-width: 0; padding: 12px 14px; font: inherit; color: var(--fg);
+         background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button.go { padding: 12px 20px; font: inherit; font-weight: 600; color: var(--accent-ink); background: var(--accent);
+           border: 0; border-radius: 10px; cursor: pointer; }
+  button.go:disabled { opacity: .6; cursor: wait; }
+  .examples { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .examples button { font: inherit; font-size: .84rem; padding: 4px 11px; color: var(--accent);
+           background: var(--card); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .examples button:hover { border-color: var(--accent); }
+
+  main.wrap { padding-block: 22px 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; font-size: .78rem; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
+  .tag.good { color: var(--good); border-color: currentColor; }
+  .tag.warn { color: var(--warn); border-color: currentColor; }
+  .tag.canary { color: var(--warn); border-color: currentColor; font-weight: 600; }
+
+  /* formatted answer */
+  .answer { font-size: 1.02rem; overflow-wrap: anywhere; }
+  .answer > :first-child { margin-top: 0; }
+  .answer > :last-child { margin-bottom: 0; }
+  .answer p { margin: 0 0 12px; }
+  .answer ul, .answer ol { margin: 0 0 12px; padding-left: 22px; }
+  .answer li { margin: 0 0 6px; }
+  .answer strong { font-weight: 650; }
+  .answer h4 { font-size: 1rem; margin: 16px 0 6px; }
+  .answer code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          background: var(--code-bg); border: 1px solid var(--line); padding: 1px 5px; border-radius: 5px; }
+  .answer pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+          padding: 12px 14px; overflow-x: auto; margin: 0 0 12px; }
+  .answer pre code { background: none; border: 0; padding: 0; font-size: .85rem; line-height: 1.5; }
+  .answer a.cite { text-decoration: none; font-size: .72em; font-weight: 600; vertical-align: super;
+          color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 0 4px; margin: 0 1px; }
+  .answer.error { color: var(--bad); }
+  .answer.refused { color: var(--muted); font-style: italic; }
+
+  h2 { font-size: 1rem; margin: 22px 0 8px; }
+  ol.sources { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
+  ol.sources li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: baseline;
+          padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  ol.sources li.cited { border-color: var(--accent); background: var(--accent-soft); }
+  ol.sources li .n { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  ol.sources li a { font-weight: 600; }
+  .src { display: block; color: var(--muted); font-size: .84rem; }
+
+  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 28px; }
+  .about .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .about .step b { display: block; margin-bottom: 4px; }
+  .about .step span { color: var(--muted); font-size: .9rem; }
+  .about .k { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+          background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 700; margin-right: 6px; }
+  .pipeline { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+  .pipeline b { color: var(--fg); }
+  .hidden { display: none !important; }
+  footer { margin-top: 30px; color: var(--muted); font-size: .8rem; }
+  @media (prefers-reduced-motion: no-preference) { .card { animation: in .18s ease-out; } }
+  @keyframes in { from { transform: translateY(4px); opacity: .6; } to { transform: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M16 2 28.5 8v14.2L16 30 3.5 22.2V8z"/><path fill="var(--accent-ink)" d="M10 10h6.2c4.2 0 6.8 2.4 6.8 6s-2.6 6-6.8 6H10zm3 2.6v6.8h3c2.4 0 3.9-1.3 3.9-3.4s-1.5-3.4-3.9-3.4z"/></svg>
+      <span>DocsQA</span>
+    </div>
+    <button id="theme" class="theme" type="button" aria-label="Switch color theme">Dark theme</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Ask the Kubernetes docs</h1>
+    <p class="sub">Answers come only from the official Kubernetes documentation, with a numbered citation for every claim. When the docs do not cover a question, DocsQA says so instead of guessing.</p>
+    <form id="ask">
+      <input id="q" type="text" maxlength="1000" autocomplete="off" required
+             placeholder="e.g. How do I drain a node before maintenance?" aria-label="Question">
+      <button id="go" class="go" type="submit">Ask</button>
+    </form>
+    <div class="examples" id="examples"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="out" class="card hidden" aria-live="polite">
+    <div id="meta" class="meta"></div>
+    <div id="answer" class="answer"></div>
+    <div id="sources-box">
+      <h2>Sources</h2>
+      <ol id="sources" class="sources"></ol>
+    </div>
+  </div>
+
+  <div class="about" aria-label="How DocsQA works">
+    <div class="step"><b><span class="k">1</span>Search</b><span>Your question is matched against 7,908 passages from kubernetes.io/docs by meaning and by exact terms such as flags and API kinds.</span></div>
+    <div class="step"><b><span class="k">2</span>Check</b><span>A second model rereads the best 15 passages with the question. If none is relevant enough, DocsQA refuses.</span></div>
+    <div class="step"><b><span class="k">3</span>Answer</b><span>The answer is written from the top passages only, and every sentence cites the passage it comes from.</span></div>
+  </div>
+  <p class="pipeline"><b>Release process:</b> every change must pass an answer-quality gate of 100 questions before it merges, and new versions go live as a canary that is rolled back automatically if errors,latency,LLM fallbacks or missing citations rise.<span id="build"></span></p>
+
+  <footer>Corpus: k8s-docs-rag-bench (CC BY 4.0), built from the Kubernetes documentation &copy; The Kubernetes Authors. Kubernetes is a trademark of The Linux Foundation.</footer>
+</main>
+
+<script>
+const EXAMPLES = [
+  "What is the default Secret type?",
+  "How do I drain a node before maintenance?",
+  "How do resource requests and limits work?",
+  "How do I bake sourdough bread?",
+];
+const $ = (id) => document.getElementById(id);
+
+// --- theme toggle: explicit choice wins, otherwise follow the OS ---
+const root = document.documentElement;
+function currentTheme() {
+  return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+function paintToggle() { $("theme").textContent = currentTheme() === "dark" ? "Light theme" : "Dark theme"; }
+try { const saved = localStorage.getItem("docsqa-theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+paintToggle();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintToggle);
+$("theme").addEventListener("click", () => {
+  root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
+  try { localStorage.setItem("docsqa-theme", root.dataset.theme); } catch (e) {}
+  paintToggle();
+});
+
+// --- safe answer formatting: escape everything first, then add a small Markdown subset ---
+function esc(s) {
+  return s.replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+function inline(s, nSources) {
+  return s
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[(\d+)\]/g, (m, n) =>
+      n >= 1 && n <= nSources ? `<a class="cite" href="#src-${n}" title="Source ${n}">${n}</a>` : m);
+}
+function renderAnswer(text, nSources) {
+  const html = [];
+  // fenced code blocks are kept verbatim
+  const parts = esc(text.trim()).split(/```[a-zA-Z0-9_-]*\n?/);
+  parts.forEach((part, i) => {
+    if (i % 2 === 1) { html.push(`<pre><code>${part.replace(/\n$/, "")}</code></pre>`); return; }
+    for (const block of part.split(/\n\s*\n/)) {
+      const lines = block.split("\n").filter((l) => l.trim());
+      if (!lines.length) continue;
+      if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
+        html.push("<ul>" + lines.map((l) => `<li>${inline(l.replace(/^\s*[-*•]\s+/, ""), nSources)}</li>`).join("") + "</ul>");
+      } else if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) {
+        html.push("<ol>" + lines.map((l) => `<li>${inline(l.replace(/^\s*\d+[.)]\s+/, ""), nSources)}</li>`).join("") + "</ol>");
+      } else if (lines.length === 1 && /^#{1,4}\s+/.test(lines[0])) {
+        html.push(`<h4>${inline(lines[0].replace(/^#{1,4}\s+/, ""), nSources)}</h4>`);
+      } else {
+        html.push(`<p>${lines.map((l) => inline(l, nSources)).join("<br>")}</p>`);
+      }
+    }
+  });
+  return html.join("");
+}
+
+function tag(text, cls = "") {
+  const t = document.createElement("span");
+  t.className = "tag " + cls;
+  t.textContent = text;
+  return t;
+}
+
+function show(body) {
+  $("out").classList.remove("hidden");
+  const ans = $("answer");
+  ans.className = "answer" + (body.abstained ? " refused" : "");
+  ans.innerHTML = renderAnswer(body.answer, body.sources.length);
+
+  const meta = $("meta");
+  meta.replaceChildren();
+  const mode = {generated: ["LLM answer", "good"], extractive: ["Extracted from the docs", ""],
+                extractive_fallback: ["LLM unavailable, extracted answer", "warn"],
+                abstained: ["Not covered by the docs", "warn"]}[body.mode] || [body.mode, ""];
+  meta.append(tag(mode[0], mode[1]));
+  meta.append(tag(`${body.variant} · ${body.release}`, body.variant === "canary" ? "canary" : ""));
+  if (body.timings_ms && body.timings_ms.total) meta.append(tag(`${(body.timings_ms.total / 1000).toFixed(2)} s`));
+
+  const cited = new Set(body.citations);
+  const list = $("sources");
+  list.replaceChildren();
+  for (const s of body.sources) {
+    const li = document.createElement("li");
+    li.id = `src-${s.n}`;
+    if (cited.has(s.n)) li.className = "cited";
+    const n = document.createElement("span");
+    n.className = "n"; n.textContent = s.n;
+    const right = document.createElement("div");
+    const a = document.createElement("a");
+    // only web links: a source url like "javascript:..." must never become clickable
+    if (/^https?:\/\//i.test(s.url || "")) {
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    }
+    a.textContent = s.title;
+    const d = document.createElement("span");
+    d.className = "src";
+    d.textContent = [s.section, cited.has(s.n) ? "cited in the answer" : null,
+                     s.rerank_score != null ? `relevance ${s.rerank_score.toFixed(2)}` : null]
+                    .filter(Boolean).join(" · ");
+    right.append(a, d);
+    li.append(n, right);
+    list.append(li);
+  }
+  $("sources-box").classList.toggle("hidden", body.sources.length === 0 || body.abstained);
+}
+
+function showError(msg) {
+  $("out").classList.remove("hidden");
+  $("answer").className = "answer error";
+  $("answer").textContent = msg;
+  $("meta").replaceChildren();
+  $("sources-box").classList.add("hidden");
+}
+
+async function ask(question) {
+  $("go").disabled = true;
+  $("go").textContent = "Searching…";
+  try {
+    const r = await fetch("v1/query", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question}),
+    });
+    const body = await r.json().catch(() => ({}));
+    if (r.ok) show(body);
+    else if (r.status === 503 && body.error === "overloaded") showError("The service is busy right now. Try again in a moment.");
+    else if (r.status === 422) showError("Please enter a question of up to 1000 characters.");
+    else showError(`Something went wrong (HTTP ${r.status}${body.error ? ", " + body.error : ""}). Try again.`);
+  } catch (e) {
+    showError("Could not reach the service. Check that it is running and try again.");
+  } finally {
+    $("go").disabled = false;
+    $("go").textContent = "Ask";
+  }
+}
+
+$("ask").addEventListener("submit", (e) => { e.preventDefault(); const q = $("q").value.trim(); if (q) ask(q); });
+for (const ex of EXAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = ex;
+  b.addEventListener("click", () => { $("q").value = ex; ask(ex); });
+  $("examples").append(b);
+}
+
+// which release is serving, and which answer engine it uses
+fetch("v1/config").then((r) => r.json()).then((c) => {
+  const s = c.settings || {};
+  const engine = s.llm_provider && s.llm_provider !== "extractive"
+    ? `${s.llm_provider}${s.llm_model ? " (" + s.llm_model + ")" : ""}` : "extracted sentences";
+  $("build").textContent = `This instance: release ${s.release}, answers from ${engine}.`;
+}).catch(() => {});
+</script>
+</body>
+</html>

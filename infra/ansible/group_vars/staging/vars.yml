@@ -1,0 +1,7 @@
+# Secrets come from the environment. The Release and Chaos workflows set them from GitHub
+# Actions secrets; for a run by hand, export them first (see README.md).
+grafana_admin_password: "{{ lookup('env', 'GRAFANA_ADMIN_PASSWORD') }}"
+admin_token: "{{ lookup('env', 'ADMIN_TOKEN') }}"
+# LLM key: empty means no key, and the stack answers extractively.
+llm_api_key: "{{ lookup('env', 'LLM_API_KEY') }}"
+llm_provider: "{{ 'gemini' if llm_api_key else 'extractive' }}"

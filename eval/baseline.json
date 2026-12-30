@@ -1,0 +1,28 @@
+{
+  "config": {
+    "retrieval_mode": "hybrid_rerank",
+    "llm_provider": "extractive",
+    "abstain_threshold": 0.0,
+    "top_k": 6,
+    "faults": "off"
+  },
+  "metrics": {
+    "n_items": 100,
+    "n_in_scope": 80,
+    "n_out_of_scope": 20,
+    "hit_at_1": 0.725,
+    "hit_at_5": 0.95,
+    "mrr": 0.8208333333333335,
+    "page_hit_at_5": 0.95,
+    "answer_coverage": 1.0,
+    "citation_rate": 1.0,
+    "cited_expected_rate": 0.8375,
+    "token_f1": 0.3436119976882084,
+    "oos_abstain_rate": 0.95,
+    "abstain_precision": 1.0,
+    "error_rate": 0.0,
+    "prompt_leaks": 0,
+    "latency_p50_ms": 329.9182499758899,
+    "latency_p95_ms": 456.14491699961945
+  }
+}

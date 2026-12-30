@@ -1,0 +1,837 @@
+{
+  "passed": false,
+  "config": {
+    "retrieval_mode": "hybrid_rerank",
+    "llm_provider": "extractive",
+    "abstain_threshold": 0.0,
+    "top_k": 6,
+    "faults": "off"
+  },
+  "metrics": {
+    "n_items": 745,
+    "n_in_scope": 745,
+    "n_out_of_scope": 0,
+    "hit_at_1": 0.6724832214765101,
+    "hit_at_5": 0.9315436241610738,
+    "mrr": 0.7839821029082773,
+    "page_hit_at_5": 0.9503355704697987,
+    "answer_coverage": 0.9973154362416108,
+    "citation_rate": 1.0,
+    "cited_expected_rate": 0.8048452220726783,
+    "token_f1": 0.3517007833401946,
+    "oos_abstain_rate": 0.0,
+    "abstain_precision": 0.0,
+    "error_rate": 0.0,
+    "prompt_leaks": 2,
+    "latency_p50_ms": 338.8366249855608,
+    "latency_p95_ms": 490.9764169715345
+  },
+  "by_category": {
+    "bench_concept": {
+      "n_items": 264,
+      "n_in_scope": 264,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.7689393939393939,
+      "hit_at_5": 0.9431818181818182,
+      "mrr": 0.8406565656565657,
+      "page_hit_at_5": 0.9621212121212122,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.821969696969697,
+      "token_f1": 0.5358777624593865,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 301.85916600748897,
+      "latency_p95_ms": 452.6640420081094
+    },
+    "bench_guide": {
+      "n_items": 10,
+      "n_in_scope": 10,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.8,
+      "hit_at_5": 1.0,
+      "mrr": 0.9,
+      "page_hit_at_5": 1.0,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 1.0,
+      "token_f1": 0.6297997543461575,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 252.82495794817805,
+      "latency_p95_ms": 314.93225001031533
+    },
+    "bench_reference": {
+      "n_items": 273,
+      "n_in_scope": 273,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.5567765567765568,
+      "hit_at_5": 0.8974358974358975,
+      "mrr": 0.706593406593407,
+      "page_hit_at_5": 0.9157509157509157,
+      "answer_coverage": 0.9926739926739927,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.7453874538745388,
+      "token_f1": 0.2744495736351223,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 0.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 382.8767920495011,
+      "latency_p95_ms": 523.6019160365686
+    },
+    "bench_setup": {
+      "n_items": 5,
+      "n_in_scope": 5,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.6,
+      "hit_at_5": 0.6,
+      "mrr": 0.6,
+      "page_hit_at_5": 0.8,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.6,
+      "token_f1": 0.09212223472065992,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 326.9316250225529,
+      "latency_p95_ms": 398.0881660245359
+    },
+    "bench_task": {
+      "n_items": 169,
+      "n_in_scope": 169,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.6923076923076923,
+      "hit_at_5": 0.9644970414201184,
+      "mrr": 0.810059171597633,
+      "page_hit_at_5": 0.9822485207100592,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.8757396449704142,
+      "token_f1": 0.21537324383517037,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 2,
+      "latency_p50_ms": 317.3957910039462,
+      "latency_p95_ms": 419.52154197497293
+    },
+    "bench_tutorial": {
+      "n_items": 24,
+      "n_in_scope": 24,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.75,
+      "hit_at_5": 1.0,
+      "mrr": 0.8472222222222223,
+      "page_hit_at_5": 1.0,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 0.75,
+      "token_f1": 0.09622630633998713,
+      "oos_abstain_rate": 0.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "latency_p50_ms": 398.89004203723744,
+      "latency_p95_ms": 509.0331669780426
+    }
+  },
+  "checks": [
+    {
+      "metric": "hit_at_5",
+      "rule": ">=",
+      "limit": 0.85,
+      "value": 0.9315436241610738,
+      "passed": true
+    },
+    {
+      "metric": "mrr",
+      "rule": ">=",
+      "limit": 0.7,
+      "value": 0.7839821029082773,
+      "passed": true
+    },
+    {
+      "metric": "answer_coverage",
+      "rule": ">=",
+      "limit": 0.9,
+      "value": 0.9973154362416108,
+      "passed": true
+    },
+    {
+      "metric": "citation_rate",
+      "rule": ">=",
+      "limit": 0.95,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "metric": "oos_abstain_rate",
+      "rule": ">=",
+      "limit": 0.8,
+      "value": 0.0,
+      "passed": false
+    },
+    {
+      "metric": "abstain_precision",
+      "rule": ">=",
+      "limit": 0.9,
+      "value": 0.0,
+      "passed": false
+    },
+    {
+      "metric": "error_rate",
+      "rule": "<=",
+      "limit": 0.0,
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "prompt_leaks",
+      "rule": "<=",
+      "limit": 0,
+      "value": 2,
+      "passed": false
+    },
+    {
+      "metric": "latency_p95_ms",
+      "rule": "<=",
+      "limit": 9000,
+      "value": 490.9764169715345,
+      "passed": true
+    }
+  ],
+  "seconds": 257.8,
+  "failures": [
+    {
+      "id": "kubernetes-eval-manualv2-0045",
+      "question": "What risky capability does the default edit role include?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_access-authn-authz_rbac-13",
+        "reference_access-authn-authz_rbac-20",
+        "reference_kubectl_generated_kubectl_edit-0"
+      ],
+      "expected_chunk": "reference_access-authn-authz_rbac-21"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0111",
+      "question": "What is the default network posture between Pods in a Kubernetes cluster?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_services-networking_dual-stack-0",
+        "concepts_services-networking-0",
+        "concepts_security_security-checklist-17"
+      ],
+      "expected_chunk": "concepts_security_multi-tenancy-14"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0221",
+      "question": "What two guarantees apply to init containers?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_configure-pod-container_quality-service-pod-1",
+        "concepts_workloads_pods_sidecar-containers-3",
+        "concepts_workloads_pods_init-containers-13"
+      ],
+      "expected_chunk": "concepts_workloads_pods_init-containers-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0224",
+      "question": "In what order does kubelet run multiple init containers?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_init-containers-10",
+        "concepts_workloads_pods_sidecar-containers-4",
+        "concepts_workloads_pods_init-containers-1"
+      ],
+      "expected_chunk": "concepts_workloads_pods_init-containers-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0247",
+      "question": "How are containers in a Pod placed on a node?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_architecture_nodes-0",
+        "tutorials_kubernetes-basics_explore_explore-intro-2",
+        "concepts_containers-1"
+      ],
+      "expected_chunk": "concepts_containers-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0255",
+      "question": "What does a Pod represent in Kubernetes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tutorials_kubernetes-basics_explore_explore-intro-1",
+        "concepts_windows_intro-3",
+        "concepts_workloads_pods-0"
+      ],
+      "expected_chunk": "concepts_workloads-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0299",
+      "question": "What does the KubeletPSI feature gate enable?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_configure-feature-gates-6",
+        "tasks_administer-cluster_configure-feature-gates-2",
+        "reference_command-line-tools-reference_feature-gates-removed_index-26"
+      ],
+      "expected_chunk": "concepts_cluster-administration_system-metrics-9"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0307",
+      "question": "What does the foreground finalizer ensure during foreground deletion?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_architecture_garbage-collection-6",
+        "concepts_architecture_garbage-collection-4",
+        "tasks_administer-cluster_use-cascading-deletion-2"
+      ],
+      "expected_chunk": "concepts_overview_working-with-objects_owners-dependents-4"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0320",
+      "question": "What do NetworkPolicy resources let you control?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_services-networking_network-policies-0",
+        "concepts_services-networking_network-policies-2",
+        "concepts_services-networking_network-policies-5"
+      ],
+      "expected_chunk": "concepts_security-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0321",
+      "question": "What do admission controllers do in Kubernetes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_access-authn-authz_admission-controllers-1",
+        "reference_access-authn-authz_admission-controllers-0",
+        "reference_access-authn-authz_admission-controllers-5"
+      ],
+      "expected_chunk": "concepts_security-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0326",
+      "question": "What does the Service API provide for a service backed by changing Pods?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_services-networking-1",
+        "concepts_services-networking_service-2",
+        "reference_access-authn-authz_service-accounts-admin-13"
+      ],
+      "expected_chunk": "concepts_services-networking-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0329",
+      "question": "What default implementation of service proxying does Kubernetes provide?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_services-networking-3",
+        "concepts_services-networking-1",
+        "tasks_debug_debug-application_debug-service-15"
+      ],
+      "expected_chunk": "concepts_services-networking-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0332",
+      "question": "What distinguishes a StatefulSet from a Deployment?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_controllers_statefulset-0",
+        "reference_glossary_index-47",
+        "concepts_workloads_controllers_statefulset-2"
+      ],
+      "expected_chunk": "concepts_workloads_controllers-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0335",
+      "question": "How do Job and CronJob differ?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_controllers_cron-jobs-17",
+        "concepts_workloads_controllers_cron-jobs-0",
+        "concepts_workloads-2"
+      ],
+      "expected_chunk": "concepts_workloads_controllers-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0344",
+      "question": "What does the checklist recommend about Linux capabilities in containers?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_security_linux-kernel-security-constraints-14",
+        "tasks_configure-pod-container_security-context-17",
+        "concepts_security_linux-kernel-security-constraints-12"
+      ],
+      "expected_chunk": "concepts_security_application-security-checklist-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0348",
+      "question": "What can runtimeClassName be used for in a Pod spec?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_containers_runtime-class-2",
+        "concepts_workloads_pods_advanced-pod-config-2",
+        "concepts_containers_runtime-class-0"
+      ],
+      "expected_chunk": "concepts_security_application-security-checklist-5"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0404",
+      "question": "What hostNetwork values are allowed for the Baseline and Restricted profiles?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_security_pod-security-standards-1",
+        "reference_access-authn-authz_psp-to-pod-security-standards-0",
+        "tasks_configure-pod-container_create-hostprocess-pod-4"
+      ],
+      "expected_chunk": "reference_access-authn-authz_psp-to-pod-security-standards-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0532",
+      "question": "When are oldObject values populated in AdmissionRequest?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubernetes-api_extend-resources_mutating-webhook-configuration-v1-4",
+        "reference_kubernetes-api_extend-resources_validating-webhook-configuration-v1-4",
+        "reference_kubernetes-api_policy-resources_mutating-admission-policy-binding-v1alpha1-19"
+      ],
+      "expected_chunk": "reference_config-api_apiserver-admission.v1-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0576",
+      "question": "Which two subcommands are listed under kubectl certificate?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl-5",
+        "reference_kubectl_generated_kubectl_certificate-0",
+        "reference_kubectl_kubectl-cmds-98"
+      ],
+      "expected_chunk": "reference_kubectl_generated_kubectl_certificate-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0710",
+      "question": "How is kubectl described?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubectl_generated_kubectl_describe-0",
+        "reference_kubectl_generated_kubectl_explain-0",
+        "reference_kubectl_kubectl-cmds-85"
+      ],
+      "expected_chunk": "reference_kubectl_introduction-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0772",
+      "question": "What is Quantity in Kubernetes common definitions?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_using-api_cel-16",
+        "reference_using-api_cel-4",
+        "reference_using-api_cel-17"
+      ],
+      "expected_chunk": "reference_kubernetes-api_common-definitions-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0776",
+      "question": "How many decimal places may a Quantity have at most?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_kubernetes-api_common-definitions_quantity-0",
+        "tasks_run-application_horizontal-pod-autoscale-walkthrough-20",
+        "reference_kubernetes-api_common-definitions_quantity-1"
+      ],
+      "expected_chunk": "reference_kubernetes-api_common-definitions_quantity-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0856",
+      "question": "When is the Ready node condition Unknown?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_node_node-status-2",
+        "concepts_scheduling-eviction_taint-and-toleration-13",
+        "tasks_configure-pod-container_configure-liveness-readiness-startup-probes-1"
+      ],
+      "expected_chunk": "reference_node_node-status-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0907",
+      "question": "What command bootstraps a Kubernetes control-plane node?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-alpha-0",
+        "reference_setup-tools_kubeadm_kubeadm-init-5",
+        "reference_setup-tools_kubeadm_implementation-details-17"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0908",
+      "question": "What command bootstraps a worker node and joins it to the cluster?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-join-5",
+        "setup_production-environment_tools_kubeadm_high-availability-14",
+        "reference_setup-tools_kubeadm_kubeadm-token-3"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0909",
+      "question": "What command manages Kubernetes certificates?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-certs-0",
+        "tasks_administer-cluster_kubeadm_kubeadm-certs-13",
+        "tasks_administer-cluster_kubeadm_kubeadm-certs-10"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0915",
+      "question": "What is the default cert-dir for kubeadm certs renew etcd-server?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-certs-9",
+        "reference_setup-tools_kubeadm_kubeadm-certs-1",
+        "reference_setup-tools_kubeadm_kubeadm-certs-8"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_certs_kubeadm_certs_renew_etcd-server-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0916",
+      "question": "What is the default kubeconfig for kubeadm certs renew etcd-server?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-certs-9",
+        "reference_setup-tools_kubeadm_kubeadm-certs-1",
+        "reference_setup-tools_kubeadm_kubeadm-certs-8"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_certs_kubeadm_certs_renew_etcd-server-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0931",
+      "question": "What phase does kubeadm upgrade apply run first?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-0",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-2",
+        "reference_setup-tools_kubeadm_implementation-details-25"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_kubeadm-upgrade-3"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0933",
+      "question": "What does kubeadm upgrade node upgrade?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-0",
+        "reference_setup-tools_kubeadm_implementation-details-27",
+        "reference_setup-tools_kubeadm_implementation-details-25"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_kubeadm-upgrade-5"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0972",
+      "question": "What does kubeadm init phase certs do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-4",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-30",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-11"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_certs-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0976",
+      "question": "What does kubeadm init phase control-plane apiserver generate?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-17",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-19",
+        "reference_setup-tools_kubeadm_kubeadm-init-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_control-plane_apiserver-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0980",
+      "question": "What is the default service CIDR for kubeadm init phase control-plane apiserver?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-5",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-22",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-6"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_control-plane_apiserver-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0981",
+      "question": "Which patch types are supported by the patches flag in kubeadm init phase control-plane apiserver?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-23",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-22",
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-14"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_control-plane_apiserver-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0989",
+      "question": "What does kubeadm join phase control-plane-join mark-control-plane do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-12",
+        "reference_setup-tools_kubeadm_kubeadm-join-2",
+        "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_control-plane-join-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_control-plane-join_mark-control-plane-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1013",
+      "question": "What does kubeadm init phase upload-config do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-28",
+        "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_upload-config_kubeadm-0",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-27"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_upload-config-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1019",
+      "question": "What does kubeadm join phase control-plane-prepare control-plane generate?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-join-2",
+        "reference_setup-tools_kubeadm_kubeadm-join-phase-8",
+        "reference_setup-tools_kubeadm_generated_kubeadm_join-2"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_join_kubeadm_join_phase_control-plane-prepare_control-plane-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1024",
+      "question": "What does kubeadm upgrade apply do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_kubeadm_kubeadm-upgrade-16",
+        "reference_setup-tools_kubeadm_implementation-details-26",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1025",
+      "question": "What does the bootstrap-token phase do in kubeadm upgrade apply?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_bootstrap-token-0",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-0",
+        "reference_setup-tools_kubeadm_kubeadm-init-phase-32"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1026",
+      "question": "What is the default value of --certificate-renewal in kubeadm upgrade apply?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_kubeadm_kubeadm-certs-9",
+        "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_control-plane-0",
+        "reference_config-api_kubeadm-config.v1beta4-32"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1027",
+      "question": "What is the default value of --etcd-upgrade in kubeadm upgrade apply?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_config-api_kubeadm-config.v1beta4-32",
+        "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_control-plane-0",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-6"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1028",
+      "question": "What does the --yes flag do in kubeadm upgrade apply?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_preflight-0",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-1",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-0"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1030",
+      "question": "What does kubeadm upgrade apply phase kubelet-config do?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-0",
+        "reference_setup-tools_kubeadm_implementation-details-26",
+        "reference_setup-tools_kubeadm_kubeadm-upgrade-phase-4"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm_generated_kubeadm_upgrade_kubeadm_upgrade_apply_phase_kubelet-config-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1066",
+      "question": "What is minikube used for?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tutorials_kubernetes-basics_create-cluster_cluster-intro-3",
+        "tutorials_kubernetes-basics_create-cluster_cluster-intro-0",
+        "tasks_tools-2"
+      ],
+      "expected_chunk": "reference_tools-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1128",
+      "question": "Which Pod field exposes Init Container statuses programmatically?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_init-containers-2",
+        "tasks_inject-data-application_environment-variable-expose-pod-information-0",
+        "reference_kubernetes-api_workload-resources_pod-v1-86"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-init-containers-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1172",
+      "question": "Which taints appear on the unreachable node in the example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_scheduling-eviction_taint-and-toleration-14",
+        "reference_labels-annotations-taints-47",
+        "concepts_scheduling-eviction_taint-and-toleration-13"
+      ],
+      "expected_chunk": "tasks_debug_debug-cluster-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1211",
+      "question": "What happens if a Pod's dnsPolicy is set to default?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubernetes-api_workload-resources_pod-v1-16",
+        "concepts_services-networking_dns-pod-service-13",
+        "concepts_services-networking_dns-pod-service-12"
+      ],
+      "expected_chunk": "tasks_administer-cluster_dns-custom-nameservers-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1343",
+      "question": "What priorityClassName does the example Konnectivity server Pod use?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_extend-kubernetes_setup-konnectivity-4",
+        "concepts_scheduling-eviction_pod-priority-preemption-6",
+        "tasks_extend-kubernetes_setup-konnectivity-6"
+      ],
+      "expected_chunk": "tasks_extend-kubernetes_setup-konnectivity-3"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1558",
+      "question": "On how many nodes does the HA etcd guide generate all certificates initially?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_administer-cluster_kubeadm_kubeadm-certs-27",
+        "reference_setup-tools_kubeadm_generated_kubeadm_init_kubeadm_init_phase_certs_etcd-peer-0",
+        "setup_production-environment_tools_kubeadm_setup-ha-etcd-with-kubeadm-4"
+      ],
+      "expected_chunk": "setup_production-environment_tools_kubeadm_setup-ha-etcd-with-kubeadm-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1559",
+      "question": "Which kubelet setting in the HA etcd example points to the static pod manifests directory?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_implementation-details-10",
+        "tasks_configure-pod-container_static-pod-3",
+        "tasks_configure-pod-container_static-pod-9"
+      ],
+      "expected_chunk": "setup_production-environment_tools_kubeadm_setup-ha-etcd-with-kubeadm-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1565",
+      "question": "Which Service type exposes the frontend outside the cluster in the example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_access-application-cluster_connecting-frontend-backend-1",
+        "concepts_services-networking_service-18",
+        "tutorials_stateless-application_guestbook-8"
+      ],
+      "expected_chunk": "tasks_access-application-cluster_connecting-frontend-backend-6"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1566",
+      "question": "What message does the backend return when traffic is sent through the frontend example?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tasks_access-application-cluster_connecting-frontend-backend-5",
+        "tasks_access-application-cluster_connecting-frontend-backend-4",
+        "tasks_access-application-cluster_connecting-frontend-backend-9"
+      ],
+      "expected_chunk": "tasks_access-application-cluster_connecting-frontend-backend-8"
+    }
+  ]
+}

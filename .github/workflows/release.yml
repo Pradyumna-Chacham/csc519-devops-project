@@ -1,0 +1,57 @@
+# Release to staging: playbook -> canary -> eval gate, with rollback (scripts/release.sh).
+# Starts on every push to the release branch, or by hand from the Actions tab (to demo a bad
+# canary, fill in a fault input).
+#
+# Runs on a second self-hosted runner on the staging VM (label "staging"), never on the CI
+# runner. Register it with: RUNNER_LABELS=staging scripts/setup-runner.sh (see deploy/README.md).
+# Secrets come from GitHub Actions secrets: GRAFANA_ADMIN_PASSWORD, ADMIN_TOKEN, GEMINI_API_KEY.
+name: Release
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+    inputs:
+      fault_error_rate:
+        description: "Demo a bad canary: share of 5xx responses, 0 to 1 (for example 0.3)"
+        required: false
+        type: string
+      fault_latency_ms:
+        description: "Demo a bad canary: extra delay per request in ms (for example 3000)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# Two releases at once would fight over the stack, and a deploy must never be cancelled halfway.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.11"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  release:
+    runs-on: [self-hosted, linux, staging]
+    # canary ~10 min, eval ~6 min, plus image build and playbook
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install -q "ansible-core==2.18.*"
+      - name: Release
+        env:
+          CANARY_FAULT_ERROR_RATE: ${{ inputs.fault_error_rate }}
+          CANARY_FAULT_LATENCY_MS: ${{ inputs.fault_latency_ms }}
+          # fail before deploying instead of quietly releasing extractive answers without a key
+          EXPECT_LLM_PROVIDER: gemini
+          # staging secrets, written to deploy/.env by the playbook (masked in logs)
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ANSIBLE_PLAYBOOK="$(command -v ansible-playbook)" scripts/release.sh ${{ github.sha }}

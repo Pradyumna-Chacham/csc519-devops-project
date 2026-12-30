@@ -1,0 +1,21 @@
+[project]
+name = "docsqa"
+version = "0.1.0"
+description = "DocsQA: question answering over the Kubernetes docs (CSC 519 project)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: needs Qdrant and downloads embedding models (deselect with -m 'not integration')",
+]
+addopts = "-q"
+pythonpath = [".", "tests"]

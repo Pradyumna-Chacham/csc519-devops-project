@@ -1,0 +1,35 @@
+{
+  "config": {
+    "retrieval_mode": "hybrid_rerank",
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "llm_reasoning_effort": "minimal",
+    "abstain_threshold": 0.0,
+    "top_k": 6,
+    "faults": "off"
+  },
+  "metrics": {
+    "n_items": 100,
+    "n_in_scope": 80,
+    "n_out_of_scope": 20,
+    "hit_at_1": 0.725,
+    "hit_at_5": 0.95,
+    "mrr": 0.8208333333333335,
+    "page_hit_at_5": 0.95,
+    "answer_coverage": 0.9875,
+    "citation_rate": 0.9873417721518988,
+    "cited_expected_rate": 0.9367088607594937,
+    "token_f1": 0.5998231646699226,
+    "oos_abstain_rate": 1.0,
+    "abstain_precision": 0.9523809523809523,
+    "error_rate": 0.0,
+    "prompt_leaks": 0,
+    "llm_prompt_tokens": 149420,
+    "llm_output_tokens": 2743,
+    "llm_fallback_rate": 0.0,
+    "latency_p50_ms": 1064.5213339012116,
+    "latency_p95_ms": 1642.4803339177743,
+    "llm_prompt_tokens_per_answer": 1891.4,
+    "llm_output_tokens_per_answer": 34.7
+  }
+}

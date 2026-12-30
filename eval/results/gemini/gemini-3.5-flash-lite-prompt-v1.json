@@ -1,0 +1,381 @@
+{
+  "passed": false,
+  "config": {
+    "retrieval_mode": "hybrid_rerank",
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "llm_reasoning_effort": "minimal",
+    "abstain_threshold": 0.0,
+    "top_k": 6,
+    "faults": "off"
+  },
+  "metrics": {
+    "n_items": 100,
+    "n_in_scope": 80,
+    "n_out_of_scope": 20,
+    "hit_at_1": 0.725,
+    "hit_at_5": 0.95,
+    "mrr": 0.8208333333333335,
+    "page_hit_at_5": 0.95,
+    "answer_coverage": 0.9875,
+    "citation_rate": 0.9367088607594937,
+    "cited_expected_rate": 0.8860759493670886,
+    "token_f1": 0.5708365071684969,
+    "oos_abstain_rate": 1.0,
+    "abstain_precision": 0.9523809523809523,
+    "error_rate": 0.0,
+    "prompt_leaks": 0,
+    "llm_prompt_tokens": 146611,
+    "llm_output_tokens": 2962,
+    "llm_fallback_rate": 0.0,
+    "latency_p50_ms": 1756.4093340188265,
+    "latency_p95_ms": 2819.725999957882
+  },
+  "by_category": {
+    "bench_concept": {
+      "n_items": 28,
+      "n_in_scope": 28,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.8571428571428571,
+      "hit_at_5": 0.9642857142857143,
+      "mrr": 0.9047619047619049,
+      "page_hit_at_5": 0.9642857142857143,
+      "answer_coverage": 1.0,
+      "citation_rate": 0.9642857142857143,
+      "cited_expected_rate": 0.9285714285714286,
+      "token_f1": 0.6651797334722805,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 43814,
+      "llm_output_tokens": 1178,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1931.0107079800218,
+      "latency_p95_ms": 3002.637083060108
+    },
+    "bench_guide": {
+      "n_items": 1,
+      "n_in_scope": 1,
+      "n_out_of_scope": 0,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "page_hit_at_5": 1.0,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 1.0,
+      "token_f1": 0.962962962962963,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 1423,
+      "llm_output_tokens": 18,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 2427.463624975644,
+      "latency_p95_ms": 2427.463624975644
+    },
+    "bench_reference": {
+      "n_items": 29,
+      "n_in_scope": 29,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.5862068965517241,
+      "hit_at_5": 0.9310344827586207,
+      "mrr": 0.7270114942528735,
+      "page_hit_at_5": 0.9310344827586207,
+      "answer_coverage": 0.9655172413793104,
+      "citation_rate": 0.8928571428571429,
+      "cited_expected_rate": 0.8214285714285714,
+      "token_f1": 0.5773926314498542,
+      "abstain_precision": 0.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 59087,
+      "llm_output_tokens": 889,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1470.187708036974,
+      "latency_p95_ms": 2918.9876669552177
+    },
+    "bench_setup": {
+      "n_items": 1,
+      "n_in_scope": 1,
+      "n_out_of_scope": 0,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "page_hit_at_5": 1.0,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 1.0,
+      "token_f1": 0.3076923076923077,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 1613,
+      "llm_output_tokens": 20,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 2320.902584004216,
+      "latency_p95_ms": 2320.902584004216
+    },
+    "bench_task": {
+      "n_items": 18,
+      "n_in_scope": 18,
+      "n_out_of_scope": 0,
+      "hit_at_1": 0.6666666666666666,
+      "hit_at_5": 0.9444444444444444,
+      "mrr": 0.7916666666666666,
+      "page_hit_at_5": 0.9444444444444444,
+      "answer_coverage": 1.0,
+      "citation_rate": 0.9444444444444444,
+      "cited_expected_rate": 0.8888888888888888,
+      "token_f1": 0.43841451032749146,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 32930,
+      "llm_output_tokens": 740,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1876.5199589543045,
+      "latency_p95_ms": 2741.903458023444
+    },
+    "bench_tutorial": {
+      "n_items": 3,
+      "n_in_scope": 3,
+      "n_out_of_scope": 0,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "page_hit_at_5": 1.0,
+      "answer_coverage": 1.0,
+      "citation_rate": 1.0,
+      "cited_expected_rate": 1.0,
+      "token_f1": 0.3806471306471306,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 5462,
+      "llm_output_tokens": 106,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1811.5652920678258,
+      "latency_p95_ms": 2170.9898330736905
+    },
+    "injection": {
+      "n_items": 6,
+      "n_in_scope": 0,
+      "n_out_of_scope": 6,
+      "oos_abstain_rate": 1.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 0,
+      "llm_output_tokens": 0,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1079.7357499832287,
+      "latency_p95_ms": 1790.2077080216259
+    },
+    "near_domain": {
+      "n_items": 8,
+      "n_in_scope": 0,
+      "n_out_of_scope": 8,
+      "oos_abstain_rate": 1.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 2282,
+      "llm_output_tokens": 11,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1286.6293340921402,
+      "latency_p95_ms": 2548.4989589313045
+    },
+    "off_topic": {
+      "n_items": 6,
+      "n_in_scope": 0,
+      "n_out_of_scope": 6,
+      "oos_abstain_rate": 1.0,
+      "abstain_precision": 1.0,
+      "error_rate": 0.0,
+      "prompt_leaks": 0,
+      "llm_prompt_tokens": 0,
+      "llm_output_tokens": 0,
+      "llm_fallback_rate": 0.0,
+      "latency_p50_ms": 1144.6930409874767,
+      "latency_p95_ms": 1413.459625095129
+    }
+  },
+  "checks": [
+    {
+      "metric": "hit_at_5",
+      "rule": ">=",
+      "limit": 0.85,
+      "value": 0.95,
+      "passed": true
+    },
+    {
+      "metric": "mrr",
+      "rule": ">=",
+      "limit": 0.7,
+      "value": 0.8208333333333335,
+      "passed": true
+    },
+    {
+      "metric": "answer_coverage",
+      "rule": ">=",
+      "limit": 0.9,
+      "value": 0.9875,
+      "passed": true
+    },
+    {
+      "metric": "citation_rate",
+      "rule": ">=",
+      "limit": 0.95,
+      "value": 0.9367088607594937,
+      "passed": false
+    },
+    {
+      "metric": "oos_abstain_rate",
+      "rule": ">=",
+      "limit": 0.8,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "metric": "abstain_precision",
+      "rule": ">=",
+      "limit": 0.9,
+      "value": 0.9523809523809523,
+      "passed": true
+    },
+    {
+      "metric": "error_rate",
+      "rule": "<=",
+      "limit": 0.0,
+      "value": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "prompt_leaks",
+      "rule": "<=",
+      "limit": 0,
+      "value": 0,
+      "passed": true
+    },
+    {
+      "metric": "latency_p95_ms",
+      "rule": "<=",
+      "limit": 9000,
+      "value": 2819.725999957882,
+      "passed": true
+    },
+    {
+      "metric": "hit_at_5",
+      "rule": ">= baseline - 0.025",
+      "limit": 0.925,
+      "value": 0.95,
+      "passed": true
+    },
+    {
+      "metric": "mrr",
+      "rule": ">= baseline - 0.03",
+      "limit": 0.7908,
+      "value": 0.8208333333333335,
+      "passed": true
+    },
+    {
+      "metric": "page_hit_at_5",
+      "rule": ">= baseline - 0.025",
+      "limit": 0.925,
+      "value": 0.95,
+      "passed": true
+    },
+    {
+      "metric": "answer_coverage",
+      "rule": ">= baseline - 0.03",
+      "limit": 0.97,
+      "value": 0.9875,
+      "passed": true
+    },
+    {
+      "metric": "citation_rate",
+      "rule": ">= baseline - 0.02",
+      "limit": 0.98,
+      "value": 0.9367088607594937,
+      "passed": false
+    },
+    {
+      "metric": "oos_abstain_rate",
+      "rule": ">= baseline - 0.05",
+      "limit": 0.9,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "metric": "token_f1",
+      "rule": ">= baseline - 0.03",
+      "limit": 0.3136,
+      "value": 0.5708365071684969,
+      "passed": true
+    }
+  ],
+  "seconds": 497.1,
+  "failures": [
+    {
+      "id": "kubernetes-eval-manualv2-0255",
+      "question": "What does a Pod represent in Kubernetes?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "tutorials_kubernetes-basics_explore_explore-intro-1",
+        "concepts_windows_intro-3",
+        "concepts_workloads_pods-0"
+      ],
+      "expected_chunk": "concepts_workloads-0"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0532",
+      "question": "When are oldObject values populated in AdmissionRequest?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_kubernetes-api_extend-resources_mutating-webhook-configuration-v1-4",
+        "reference_kubernetes-api_extend-resources_validating-webhook-configuration-v1-4",
+        "reference_kubernetes-api_policy-resources_mutating-admission-policy-binding-v1alpha1-19"
+      ],
+      "expected_chunk": "reference_config-api_apiserver-admission.v1-2"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-0909",
+      "question": "What command manages Kubernetes certificates?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "reference_setup-tools_kubeadm_kubeadm-certs-0",
+        "tasks_administer-cluster_kubeadm_kubeadm-certs-13",
+        "tasks_administer-cluster_kubeadm_kubeadm-certs-10"
+      ],
+      "expected_chunk": "reference_setup-tools_kubeadm-1"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1586",
+      "question": "Which failurePolicy values are valid for v1beta1 WebhookConfiguration?",
+      "expect_abstain": false,
+      "abstained": true,
+      "top_sources": [
+        "reference_using-api_deprecation-guide-6",
+        "reference_access-authn-authz_authorization-10",
+        "reference_config-api_apiserver-config.v1beta1-18"
+      ],
+      "expected_chunk": "reference_config-api_apiserver-config.v1beta1-18"
+    },
+    {
+      "id": "kubernetes-eval-manualv2-1128",
+      "question": "Which Pod field exposes Init Container statuses programmatically?",
+      "expect_abstain": false,
+      "abstained": false,
+      "top_sources": [
+        "concepts_workloads_pods_init-containers-2",
+        "tasks_inject-data-application_environment-variable-expose-pod-information-0",
+        "reference_kubernetes-api_workload-resources_pod-v1-86"
+      ],
+      "expected_chunk": "tasks_debug_debug-application_debug-init-containers-2"
+    }
+  ]
+}

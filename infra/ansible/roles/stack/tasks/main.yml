@@ -1,0 +1,130 @@
+- name: Require a release tag
+  ansible.builtin.assert:
+    that: release_tag is defined and release_tag | length > 0
+    fail_msg: Pass the image tag with -e release_tag=<tag>.
+    quiet: true
+
+- name: Require the Grafana admin password
+  ansible.builtin.assert:
+    that: grafana_admin_password | length > 0
+    fail_msg: GRAFANA_ADMIN_PASSWORD is not set; the workflow passes it from the GitHub secret of the same name.
+    quiet: true
+  no_log: true
+
+- name: Require the admin token
+  ansible.builtin.assert:
+    that: admin_token | length > 0
+    fail_msg: ADMIN_TOKEN is not set; the workflow passes it from the GitHub secret of the same name.
+    quiet: true
+  no_log: true
+
+- name: Create the stack and data directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ stack_dir }}"
+    - "{{ stack_dir }}/data"
+
+- name: Copy the deploy files
+  # proxy/live and .env are runtime state of the stack, so never overwrite them from the checkout
+  ansible.builtin.command: >-
+    rsync -a -i --exclude proxy/live/ --exclude .env
+    {{ src_dir }}/deploy/ {{ stack_dir }}/deploy/
+  register: deploy_sync
+  changed_when: deploy_sync.stdout | length > 0
+
+- name: Keep set-weights.sh executable
+  ansible.builtin.file:
+    path: "{{ stack_dir }}/deploy/proxy/set-weights.sh"
+    mode: "0755"
+
+- name: Check whether the image already exists
+  ansible.builtin.command: docker image inspect docsqa:{{ release_tag }}
+  register: image_check
+  changed_when: false
+  failed_when: false
+
+- name: Build the image
+  ansible.builtin.command: >-
+    docker build -t docsqa:{{ release_tag }} --build-arg GIT_SHA={{ release_tag }} {{ src_dir }}
+  when: image_check.rc != 0
+
+- name: Download the corpus
+  ansible.builtin.command: "{{ src_dir }}/scripts/download_data.sh {{ stack_dir }}/data corpus.jsonl"
+  register: corpus
+  changed_when: "'fetch' in corpus.stdout"
+
+- name: Write deploy/.env
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ stack_dir }}/deploy/.env"
+    mode: "0600"
+  no_log: true
+
+- name: Check whether the proxy upstream exists
+  ansible.builtin.stat:
+    path: "{{ stack_dir }}/deploy/proxy/live/upstream.conf"
+  register: upstream
+
+- name: Send all traffic to stable
+  ansible.builtin.command: "{{ stack_dir }}/deploy/proxy/set-weights.sh 100 0"
+  when: not upstream.stat.exists
+
+- name: Build the index
+  ansible.builtin.command: >-
+    docker compose -f {{ stack_dir }}/deploy/docker-compose.staging.yml
+    --profile tools run --rm ingest
+  register: build_index
+  # ingest prints "skipping" when the index is already complete
+  changed_when: "'skipping' not in build_index.stdout"
+
+- name: Start the stack
+  ansible.builtin.command: >-
+    docker compose -f {{ stack_dir }}/deploy/docker-compose.staging.yml up -d
+  register: compose_up
+  changed_when: "'Created' in compose_up.stderr or 'Recreated' in compose_up.stderr or 'Started' in compose_up.stderr"
+
+- name: Recreate the proxy when its config changed
+  # nginx.conf is mounted as a single file and rsync replaces it, so a running proxy keeps the old copy
+  ansible.builtin.command: >-
+    docker compose -f {{ stack_dir }}/deploy/docker-compose.staging.yml
+    up -d --force-recreate --no-deps proxy
+  when: "'proxy/nginx.conf' in deploy_sync.stdout"
+
+# Grafana reads GF_SECURITY_ADMIN_PASSWORD only when its data volume is created, so set it here
+# to keep the GitHub secret the source of truth after a rotation.
+- name: Set the Grafana admin password
+  # password goes on stdin so it never shows in ps and quotes in it cannot break the command
+  ansible.builtin.command: >-
+    docker compose -f {{ stack_dir }}/deploy/docker-compose.staging.yml
+    exec -T grafana grafana cli admin reset-admin-password --password-from-stdin
+  args:
+    stdin: "{{ grafana_admin_password }}"
+  register: grafana_reset
+  # Grafana may still be starting right after "up -d"
+  until: grafana_reset.rc == 0
+  retries: 6
+  delay: 5
+  changed_when: false
+  no_log: true
+
+- name: Wait until the app is ready
+  ansible.builtin.uri:
+    url: http://127.0.0.1:3000/readyz
+    status_code: 200
+  register: ready
+  until: ready.status == 200
+  retries: "{{ ready_retries }}"
+  delay: 5
+
+- name: Ask a test question
+  ansible.builtin.uri:
+    url: http://127.0.0.1:3000/v1/query
+    method: POST
+    body_format: json
+    body:
+      question: What is a Pod in Kubernetes?
+    status_code: 200
+    timeout: 60

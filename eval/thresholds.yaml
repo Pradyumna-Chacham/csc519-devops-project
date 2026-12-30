@@ -1,0 +1,38 @@
+# Eval gate rules. A PR fails the gate if ANY check fails.
+#
+# min / max: absolute floors and ceilings. They catch large breakage even if the baseline
+#            itself has drifted down over time.
+# max_regression: how far a metric may move in the bad direction compared to
+#            eval/baseline.json (the numbers main had when the baseline was last refreshed).
+#            The golden set has 100 questions: retrieval and answer metrics are computed on the
+#            80 in-scope ones, oos_abstain_rate on the 20 out-of-scope ones. Tolerances are about
+#            2 of the 80 (0.025) or 1 of the 20 (0.05), to absorb tiny float differences between
+#            CPUs without letting real regressions through.
+#
+# Latency is only checked against an absolute ceiling: CI runners and laptops differ too much
+# for a relative latency check to mean anything. The canary stage checks latency for real.
+
+min:
+  hit_at_5: 0.85
+  mrr: 0.70
+  answer_coverage: 0.90
+  citation_rate: 0.95
+  oos_abstain_rate: 0.80
+  abstain_precision: 0.90
+
+max:
+  error_rate: 0.0
+  prompt_leaks: 0
+  # Calibrated on the CI runner (course VM, 2 CPUs): p50 4.7 s, p95 6.4 s for the in-process
+  # eval (a laptop is ~10x faster). This only catches gross slowdowns; real latency is judged by
+  # the canary on production-like traffic.
+  latency_p95_ms: 9000
+
+max_regression:
+  hit_at_5: 0.025
+  mrr: 0.03
+  page_hit_at_5: 0.025
+  answer_coverage: 0.03
+  citation_rate: 0.02
+  oos_abstain_rate: 0.05
+  token_f1: 0.03

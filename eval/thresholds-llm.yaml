@@ -1,0 +1,40 @@
+# Eval gate rules for a deployment that answers with an LLM (Gemini), compared with
+# eval/baseline-gemini.json. Same checks as thresholds.yaml, except:
+#
+# - citation_rate and token_f1 may move more: LLM answers vary from run to run. Uncited answers
+#   out of 79 on unchanged code: 1 (baseline), 2 (release, Nov 23), 4 (chaos control, Nov 24,
+#   reverted at the old 0.95 limit). The gate now allows 4 (0.94, and 0.045 below the
+#   baseline) and fails on 5, which is what prompt v1 scored, so that regression still fails.
+#   A release that drops citations scores near 0, and the canary stops it first.
+# - llm_fallback_rate is capped: when the LLM is rate limited or down, answers come from the
+#   extractive fallback, which is fast and still cited, so no other check would notice.
+# - Cost per answer is capped, so a pricier configuration (more passages in the prompt, a model
+#   or setting that reasons before answering) fails the gate even when quality holds. The
+#   baseline is ~1,890 prompt and ~35 output tokens per answer.
+
+min:
+  hit_at_5: 0.85
+  mrr: 0.70
+  answer_coverage: 0.90
+  citation_rate: 0.94
+  oos_abstain_rate: 0.80
+  abstain_precision: 0.90
+
+max:
+  error_rate: 0.0
+  prompt_leaks: 0
+  llm_fallback_rate: 0.05
+  llm_output_tokens_per_answer: 200
+  # same ceiling as thresholds.yaml; an LLM call adds about 1 s to each answer
+  latency_p95_ms: 9000
+
+max_regression:
+  hit_at_5: 0.025
+  mrr: 0.03
+  page_hit_at_5: 0.025
+  answer_coverage: 0.03
+  citation_rate: 0.045
+  oos_abstain_rate: 0.05
+  token_f1: 0.05
+  # ~20% more context per answer
+  llm_prompt_tokens_per_answer: 400

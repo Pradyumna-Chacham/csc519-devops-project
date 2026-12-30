@@ -1,0 +1,57 @@
+# Chaos runs against the canary (#13): scripts/chaos.sh releases a copy of the current stable
+# image once per scenario with one fault, and records which gate caught it, how long that took
+# and how many requests the bad version served. Started by hand from the Actions tab, normally
+# on the release branch. Stable is back on its original tag at the end.
+#
+# Runs on the staging runner and shares the "release" concurrency group, so it never overlaps a
+# release. All scenarios take about 1.5 hours and roughly $1 of Gemini calls.
+name: Chaos
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: >-
+          Space-separated scenarios, empty for all: control errors-30 errors-5 latency-3s
+          latency-8s crash drop-citations top-k-1 llm-outage expensive
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.11"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  chaos:
+    runs-on: [self-hosted, linux, staging]
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install -q "ansible-core==2.18.*"
+      - name: Chaos runs
+        # same secrets as a release, from GitHub Actions secrets
+        env:
+          SCENARIOS: ${{ inputs.scenarios }}
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        # word splitting of SCENARIOS is intended: one argument per scenario
+        run: ANSIBLE_PLAYBOOK="$(command -v ansible-playbook)" scripts/chaos.sh $SCENARIOS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: chaos-results
+          retention-days: 30
+          path: reports/chaos/
+          if-no-files-found: ignore

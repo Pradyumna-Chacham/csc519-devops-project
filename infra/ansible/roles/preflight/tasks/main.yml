@@ -1,0 +1,39 @@
+# Nothing is installed here (no root on the VM), so missing tools must fail early.
+- name: Check docker works for this user
+  ansible.builtin.command: docker info
+  register: docker_info
+  changed_when: false
+  failed_when: false
+
+- name: Check docker compose is available
+  ansible.builtin.command: docker compose version --short
+  register: compose_version
+  changed_when: false
+  failed_when: false
+
+- name: Check rsync is available (the stack role copies files with it)
+  ansible.builtin.command: rsync --version
+  register: rsync_version
+  changed_when: false
+  failed_when: false
+
+- name: Check free disk space where the stack lives
+  ansible.builtin.command: df --output=avail -k {{ ansible_facts.env.HOME }}
+  register: disk_free
+  changed_when: false
+
+- name: Fail with a clear message if the host is not ready
+  ansible.builtin.assert:
+    that:
+      - docker_info.rc == 0
+      - compose_version.rc == 0
+      - rsync_version.rc == 0
+      - (disk_free.stdout_lines[-1] | int) >= min_disk_gb * 1024 * 1024
+      - ansible_facts.memtotal_mb >= min_memory_mb
+    fail_msg: >-
+      Host is not ready: docker usable by this user={{ docker_info.rc == 0 }},
+      docker compose present={{ compose_version.rc == 0 }},
+      rsync present={{ rsync_version.rc == 0 }},
+      free disk={{ (disk_free.stdout_lines[-1] | int) // 1024 // 1024 }} GB (need {{ min_disk_gb }}),
+      memory={{ ansible_facts.memtotal_mb }} MB (need {{ min_memory_mb }}).
+    quiet: true

@@ -1,0 +1,8 @@
+# Repo checkout on the host (two levels up from this playbook).
+src_dir: "{{ (playbook_dir ~ '/../..') | realpath }}"
+# Stable home of the stack so containers and volumes survive a changed runner work dir.
+stack_dir: "{{ ansible_facts.env.HOME }}/docsqa-staging"
+llm_provider: extractive
+# release_tag (the image tag, e.g. a commit sha) has no default on purpose.
+compose_project: docsqa-staging
+ready_retries: 60

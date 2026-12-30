@@ -1,0 +1,190 @@
+# CI for the QA service: lint -> unit tests -> eval gate -> image build.
+# "lint", "unit-tests", "eval-gate" and "docker-build" are required status checks on
+# main/dev/release (branch protection), so a PR that lowers answer quality cannot be merged.
+#
+# Runs on the self-hosted runner on the course VM (label "docsqa"): NCSU's GitHub Enterprise
+# disables GitHub-hosted runners. Register the VM with scripts/setup-runner.sh.
+#
+# The VM is small (2 CPUs, 3 GB RAM) and persistent, so heavy inputs are downloaded once and kept
+# in ~/.cache on the runner instead of going through actions/cache: pip packages, ONNX models,
+# the pinned corpus and its embeddings. Docker layers are reused by the local daemon.
+name: CI
+
+# Pull requests only: the four checks are required on main, dev and release, so a merge commit
+# has already passed them on its PR. Re-running on push would double the load on the single
+# 2-CPU runner (~10 min per run). Use "Run workflow" (workflow_dispatch) for a manual run.
+on:
+  pull_request:
+    branches: [main, dev, release]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  lint:
+    runs-on: [self-hosted, linux, docsqa]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install -q ruff==0.17.4
+      - run: ruff check .
+      - run: ruff format --check .
+
+  unit-tests:
+    runs-on: [self-hosted, linux, docsqa]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install -q -r requirements-dev.txt
+      # Fake retriever and mocked LLM: no network, no models, no API key needed.
+      - run: pytest -m "not integration"
+
+  eval-gate:
+    needs: [lint, unit-tests]
+    runs-on: [self-hosted, linux, docsqa]
+    # The first run on the 2-CPU VM embeds the whole corpus; later runs reuse the cached vectors.
+    timeout-minutes: 75
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.20.0
+        # Random host port: the VM may also run the staging Qdrant on 6333.
+        ports: ["6333"]
+    env:
+      RELEASE: ${{ github.sha }}
+      VARIANT: ci
+      LLM_PROVIDER: extractive  # the gate is deterministic; live LLM checks run on staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the PR merge commit and its first parent (the base branch), to see what the PR changes
+          fetch-depth: 2
+
+      # The golden set takes ~8 min on the 2-CPU VM. It only runs when the PR changes something
+      # the result depends on. The base branch already passed the gate (every merge does), so a
+      # PR that only touches docs, tests or deploy files cannot change the result. The job still
+      # reports "eval-gate", so branch protection is unchanged; manual runs always evaluate.
+      - name: Does this PR change what the eval depends on?
+        id: changes
+        run: |
+          relevant='^(docsqa/|eval/|requirements[^/]*\.txt$|pyproject\.toml$|scripts/download_data\.sh$|\.github/workflows/ci\.yml$)'
+          ignored='^eval/(README\.md$|results/)'
+          if [[ "${{ github.event_name }}" != pull_request ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "index=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          changed="$(git diff --name-only HEAD^1 HEAD)"
+          files="$(grep -E "$relevant" <<< "$changed" | grep -vE "$ignored" || true)"
+          if [[ -n "$files" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            printf 'eval inputs changed:\n%s\n' "$files"
+          else
+            echo "no eval inputs changed, skipping the golden set"
+          fi
+          # the integration tests need the index; run them when they or the eval inputs change
+          if [[ -n "$files" ]] || grep -q '^tests/' <<< "$changed"; then
+            echo "index=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Eval gate (skipped)
+        if: steps.changes.outputs.run != 'true'
+        run: |
+          {
+            echo "### Eval gate skipped"
+            echo "This PR changes nothing the eval depends on (\`docsqa/\`, \`eval/\`, requirements,"
+            echo "\`pyproject.toml\`, the corpus pin or \`ci.yml\`), and the base branch already passed it."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-python@v5
+        if: steps.changes.outputs.index == 'true'
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install -q -r requirements-dev.txt
+        if: steps.changes.outputs.index == 'true'
+
+      - name: Point at the runner's persistent cache and the Qdrant service
+        if: steps.changes.outputs.index == 'true'
+        run: |
+          cache="$HOME/.cache/docsqa"
+          mkdir -p "$cache/fastembed" "$cache/data/cache"
+          {
+            echo "DOCSQA_CACHE=$cache"
+            echo "FASTEMBED_CACHE_PATH=$cache/fastembed"
+            echo "QDRANT_URL=http://localhost:${{ job.services.qdrant.ports['6333'] }}"
+          } >> "$GITHUB_ENV"
+
+      - name: Download corpus (pinned revision, checksummed; skipped when already present)
+        if: steps.changes.outputs.index == 'true'
+        run: scripts/download_data.sh "$DOCSQA_CACHE/data" corpus.jsonl
+
+      - name: Build index (data contract + ingest, embeddings cached by corpus and model)
+        if: steps.changes.outputs.index == 'true'
+        run: |
+          python -m docsqa.ingest --corpus "$DOCSQA_CACHE/data/corpus.jsonl" \
+            --cache-dir "$DOCSQA_CACHE/data/cache"
+          mkdir -p data && cp "$DOCSQA_CACHE/data/index_manifest.json" data/ 2>/dev/null || true
+
+      - name: Integration tests (real models + Qdrant)
+        if: steps.changes.outputs.index == 'true'
+        run: pytest -m integration
+
+      - name: Eval gate (golden set vs thresholds and baseline)
+        if: steps.changes.outputs.run == 'true'
+        run: |
+          python -m docsqa.evaluate \
+            --golden eval/golden.jsonl \
+            --thresholds eval/thresholds.yaml \
+            --baseline eval/baseline.json \
+            --out reports/eval.json \
+            --summary reports/summary.md || code=$?
+          # the table goes to the job summary on a failure too
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          exit "${code:-0}"
+
+      # The metrics table is in the job summary; the JSON report is a convenience. Uploads count
+      # against the account's artifact quota, so a full quota must not fail the gate.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: eval-report
+          retention-days: 7
+          path: |
+            reports/eval.json
+            data/index_manifest.json
+          if-no-files-found: ignore
+
+  docker-build:
+    needs: [eval-gate]
+    runs-on: [self-hosted, linux, docsqa]
+    steps:
+      - uses: actions/checkout@v4
+      # Build only, with the local Docker daemon and its layer cache. Pushing to a registry and
+      # deploying belong to the release workflow. One fixed tag so old CI images do not pile up.
+      - run: docker build -t docsqa:ci --build-arg GIT_SHA=${{ github.sha }} .
+      - run: docker image prune -f
+
+  secret-scan:
+    runs-on: [self-hosted, linux, docsqa]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # full history, so a secret that is committed and later deleted is still found
+          fetch-depth: 0
+      # Scans every commit for plain-text secrets; any finding fails the job.
+      # The safe.directory env vars stop git refusing the repo, which the container user does not own.
+      - run: >-
+          docker run --rm -v "$PWD:/repo"
+          -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo
+          zricethezav/gitleaks:v8.28.0 git /repo --no-banner --redact

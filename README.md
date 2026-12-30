@@ -1,5 +1,7 @@
 # DocsQA: eval-gated delivery pipeline (CSC 519, Fall 2026)
 
+> **About this repository:** this is a public copy of our CSC 519 (DevOps) course project at NC State, Fall 2026, built by Pradyumna Chacham and teammate [Supraj Gijre](https://github.com/supraj221). The original repository lived on NC State's GitHub Enterprise, so links to `github.com/pchacha2_ncstate/...` (commits, pull requests, issues) do not resolve here.
+
 DocsQA answers questions about the Kubernetes documentation with citations, and refuses when
 the docs do not cover the question. The course project is the delivery pipeline around it:
 an **eval gate** that blocks pull requests that lower answer quality, and a **canary release**
